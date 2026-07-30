@@ -1,0 +1,399 @@
+<Window x:Class="PhoneCam.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ui="clr-namespace:PhoneCam.Desktop.Ui"
+        mc:Ignorable="d"
+        Title="ShuviDoulaCamera"
+        Width="1120"
+        Height="790"
+        MinWidth="920"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0D14"
+        Foreground="#F5F7FF">
+    <Window.Resources>
+        <SolidColorBrush x:Key="CardBrush" Color="#121722" />
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#283044" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#9AA5BB" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#9CFF57" />
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#ADFF74" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,14" />
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="#F5F7FF" />
+            <Setter Property="Background" Value="#0D111A" />
+            <Setter Property="BorderBrush" Value="#303A50" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="11,8" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="CaretBrush" Value="#F5F7FF" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Foreground" Value="#F5F7FF" />
+            <Setter Property="Background" Value="#0D111A" />
+            <Setter Property="BorderBrush" Value="#303A50" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="11,8" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="CaretBrush" Value="#F5F7FF" />
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#0B1108" />
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="18,11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border"
+                                        Property="Background"
+                                        Value="{StaticResource AccentHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Border" Property="Opacity" Value="0.42" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton"
+               TargetType="Button"
+               BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#222A3A" />
+            <Setter Property="Foreground" Value="#EDF0FA" />
+            <Setter Property="Padding" Value="15,10" />
+        </Style>
+
+        <Style x:Key="DangerButton"
+               TargetType="Button"
+               BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#9D3E50" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="88" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="58" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="#0D111A"
+                BorderBrush="#20283A"
+                BorderThickness="0,0,0,1">
+            <Grid Margin="30,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock FontSize="25"
+                               FontWeight="Bold"
+                               Text="ShuviDoulaCamera" />
+                    <TextBlock Margin="0,5,0,0"
+                               Foreground="{StaticResource MutedBrush}"
+                               Text="Телефон → WebRTC → OBS Virtual Camera" />
+                </StackPanel>
+                <Border Grid.Column="1"
+                        Padding="14,8"
+                        CornerRadius="16"
+                        Background="#172033"
+                        VerticalAlignment="Center">
+                    <TextBlock Foreground="#9CFF57"
+                               FontWeight="SemiBold"
+                               Text="OBS 28+ · до 60 FPS" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                Margin="30,18,30,0"
+                Padding="14,11"
+                Background="#151C2A"
+                BorderBrush="#33405A"
+                BorderThickness="1"
+                CornerRadius="8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Ellipse Width="9"
+                         Height="9"
+                         Margin="0,0,11,0"
+                         Fill="{Binding StatusColor}"
+                         VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="{Binding Status}"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="2"
+                      Margin="30,18,30,18"
+                      VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.08*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="0.92*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Padding="22"
+                        Background="{StaticResource CardBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}"
+                                   Text="Подключение" />
+
+                        <TextBlock Style="{StaticResource FieldLabel}"
+                                   Text="Public PWA URL (может включать GitHub Pages base path)" />
+                        <TextBox Margin="0,0,0,13"
+                                 Text="{Binding Settings.PublicPwaUrl,
+                                                UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Style="{StaticResource FieldLabel}"
+                                   Text="Signaling URL (точный WSS endpoint, обычно /connect)" />
+                        <TextBox Margin="0,0,0,18"
+                                 Text="{Binding Settings.SignalingUrl,
+                                                UpdateSourceTrigger=PropertyChanged}" />
+
+                        <Border Height="1"
+                                Margin="0,0,0,18"
+                                Background="#283044" />
+
+                        <TextBlock Style="{StaticResource SectionTitle}"
+                                   Text="OBS WebSocket" />
+
+                        <Grid Margin="0,0,0,13">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="130" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource FieldLabel}"
+                                           Text="Host" />
+                                <TextBox Text="{Binding Settings.ObsHost,
+                                                        UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource FieldLabel}"
+                                           Text="Port" />
+                                <TextBox Text="{Binding Settings.ObsPort,
+                                                        UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource FieldLabel}"
+                                   Text="Пароль obs-websocket" />
+                        <PasswordBox Margin="0,0,0,16"
+                                     ui:PasswordBoxHelper.BindPassword="True"
+                                     ui:PasswordBoxHelper.BoundPassword="{Binding Settings.ObsPassword,
+                                                                                  Mode=TwoWay,
+                                                                                  UpdateSourceTrigger=PropertyChanged}" />
+
+                        <Expander Foreground="#DCE1F2"
+                                  Header="Параметры OBS-источника"
+                                  IsExpanded="False">
+                            <StackPanel Margin="0,12,0,0">
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource FieldLabel}"
+                                                   Text="Сцена" />
+                                        <TextBox Text="{Binding Settings.SceneName}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Style="{StaticResource FieldLabel}"
+                                                   Text="Browser source" />
+                                        <TextBox Text="{Binding Settings.SourceName}" />
+                                    </StackPanel>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="10" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource FieldLabel}"
+                                                   Text="Ширина" />
+                                        <TextBox Text="{Binding Settings.Width}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Style="{StaticResource FieldLabel}"
+                                                   Text="Высота" />
+                                        <TextBox Text="{Binding Settings.Height}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Style="{StaticResource FieldLabel}"
+                                                   Text="FPS" />
+                                        <TextBox Text="{Binding Settings.FrameRate}" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Expander>
+
+                        <WrapPanel Margin="0,20,0,0">
+                            <Button Margin="0,0,10,8"
+                                    Command="{Binding SaveSettingsCommand}"
+                                    Content="Сохранить"
+                                    Style="{StaticResource SecondaryButton}" />
+                            <Button Margin="0,0,10,8"
+                                    Command="{Binding ConnectObsCommand}"
+                                    Content="Проверить OBS"
+                                    Style="{StaticResource SecondaryButton}" />
+                            <Button Margin="0,0,0,8"
+                                    Command="{Binding GenerateCommand}"
+                                    Content="Новая комната"
+                                    Style="{StaticResource SecondaryButton}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2"
+                        Padding="22"
+                        Background="{StaticResource CardBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionTitle}"
+                                   Text="Телефон" />
+                        <Border Width="252"
+                                Height="252"
+                                Padding="10"
+                                Background="White"
+                                CornerRadius="10"
+                                HorizontalAlignment="Center">
+                            <Image Source="{Binding SenderQrImage}"
+                                   Stretch="Uniform" />
+                        </Border>
+                        <TextBlock Margin="0,12,0,17"
+                                   Foreground="{StaticResource MutedBrush}"
+                                   Text="Сканируйте QR камерой телефона"
+                                   TextAlignment="Center" />
+
+                        <TextBlock Style="{StaticResource FieldLabel}"
+                                   Text="Код подключения" />
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox IsReadOnly="True"
+                                     Text="{Binding ConnectionCode}"
+                                     ToolTip="{Binding ConnectionCode}" />
+                            <Button Grid.Column="2"
+                                    Command="{Binding CopyConnectionCodeCommand}"
+                                    Content="Копировать"
+                                    Style="{StaticResource SecondaryButton}" />
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource FieldLabel}"
+                                   Text="Полная sender-ссылка" />
+                        <TextBox MinHeight="58"
+                                 Margin="0,0,0,10"
+                                 IsReadOnly="True"
+                                 Text="{Binding SenderUrl}"
+                                 TextWrapping="Wrap"
+                                 VerticalContentAlignment="Top" />
+                        <WrapPanel Margin="0,0,0,19">
+                            <Button Margin="0,0,9,8"
+                                    Command="{Binding CopySenderUrlCommand}"
+                                    Content="Копировать ссылку"
+                                    Style="{StaticResource SecondaryButton}" />
+                            <Button Margin="0,0,0,8"
+                                    Command="{Binding OpenSenderUrlCommand}"
+                                    Content="Открыть"
+                                    Style="{StaticResource SecondaryButton}" />
+                        </WrapPanel>
+
+                        <Expander Margin="0,0,0,18"
+                                  Foreground="#DCE1F2"
+                                  Header="Receiver URL для OBS">
+                            <StackPanel Margin="0,10,0,0">
+                                <TextBox MinHeight="58"
+                                         Margin="0,0,0,9"
+                                         IsReadOnly="True"
+                                         Text="{Binding ReceiverUrl}"
+                                         TextWrapping="Wrap"
+                                         VerticalContentAlignment="Top" />
+                                <Button HorizontalAlignment="Left"
+                                        Command="{Binding CopyReceiverUrlCommand}"
+                                        Content="Копировать receiver"
+                                        Style="{StaticResource SecondaryButton}" />
+                            </StackPanel>
+                        </Expander>
+
+                        <Button Margin="0,0,0,10"
+                                Command="{Binding StartCameraCommand}"
+                                Content="Запустить виртуальную камеру"
+                                Style="{StaticResource PrimaryButton}" />
+                        <Button Command="{Binding StopCameraCommand}"
+                                Content="Остановить виртуальную камеру"
+                                Style="{StaticResource DangerButton}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="3"
+                Background="#0D111A"
+                BorderBrush="#20283A"
+                BorderThickness="0,1,0,0">
+            <TextBlock Margin="30,0"
+                       Foreground="{StaticResource MutedBrush}"
+                       VerticalAlignment="Center"
+                       TextWrapping="Wrap"
+                       Text="В программах выбирайте «OBS Virtual Camera». В NVIDIA Broadcast: Camera → Camera source → OBS Virtual Camera." />
+        </Border>
+    </Grid>
+</Window>

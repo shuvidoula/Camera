@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>ShuviDoulaCamera</AssemblyName>
+    <Product>ShuviDoulaCamera</Product>
+    <Title>ShuviDoulaCamera</Title>
+    <Description>Камера телефона для OBS Virtual Camera и NVIDIA Broadcast.</Description>
+    <RootNamespace>PhoneCam.Desktop</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PhoneCam.Core\PhoneCam.Core.csproj" />
+    <PackageReference Include="QRCoder" Version="1.8.0" />
+  </ItemGroup>
+</Project>

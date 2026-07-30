@@ -1,0 +1,29 @@
+{
+  "name": "@shuvidoulacamera/signaling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/local-main.ts",
+    "dev:worker": "wrangler dev",
+    "start": "tsx src/local-main.ts",
+    "deploy": "wrangler deploy",
+    "test": "node --import tsx --test tests/protocol.test.ts tests/broker.test.ts tests/local-server.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260722.1",
+    "@types/node": "^22.19.19",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.22.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.114.0"
+  }
+}

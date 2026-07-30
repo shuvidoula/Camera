@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shuvidoulacamera-signaling",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-05-15",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SIGNALING_ROOMS",
+        "class_name": "SignalingRoomObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SignalingRoomObject"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
